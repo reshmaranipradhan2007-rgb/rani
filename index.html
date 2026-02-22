@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday My Love (Mr. Sangam)</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      animation: fadeIn 2s ease-in-out forwards;
+    }
+
+    p {
+      font-size: 1.3em;
+      max-width: 600px;
+      margin: 0 auto 30px auto;
+      line-height: 1.8em;
+      animation: fadeIn 3s ease-in-out forwards;
+    }
+
+    iframe {
+      border: none;
+      width: 300px;
+      height: 170px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      animation: fadeIn 4s ease-in-out forwards;
+    }
+
+    /* Dancing couple */
+    .dancing-couple {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      margin-bottom: 30px;
+      animation: float 2s infinite alternate ease-in-out;
+    }
+
+    .dancing-couple::before,
+    .dancing-couple::after {
+      content: '';
+      position: absolute;
+      width: 50px;
+      height: 100px;
+      bottom: 0;
+      background: pink;
+      border-radius: 50px 50px 0 0;
+    }
+
+    .dancing-couple::before {
+      left: 0;
+      background: #ff5e5e;
+      transform-origin: bottom center;
+      animation: danceLeft 1s infinite alternate ease-in-out;
+    }
+
+    .dancing-couple::after {
+      right: 0;
+      background: #ffb3b3;
+      transform-origin: bottom center;
+      animation: danceRight 1s infinite alternate ease-in-out;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(-45deg);
+      animation: floatHeart linear infinite;
+      opacity: 0.8;
+    }
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+    .heart::after {
+      left: 10px;
+      top: 0;
+    }
+
+    @keyframes danceLeft {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-20deg); }
+    }
+    @keyframes danceRight {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(20deg); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-20px); }
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      100% { transform: translateY(-600px) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(-20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Happy Birthday, My Love! 🎉❤️</h1>
+
+  <p>
+    On this special day, I want you to know how much you mean to me.<br>
+    You make every day brighter with your smile, laughter, and love.<br>
+    Being with you is the happiest part of my life.<br>
+    I am so grateful for every moment we share.<br>
+    I wish you happiness, success, and love today and always.<br>
+    May your dreams come true, and may we create beautiful memories together.<br>
+    You are my heart, my joy, and my everything.<br>
+    I love you endlessly!
+  </p>
+
+  <div class="dancing-couple"></div>
+
+  <iframe src="https://www.youtube.com/embed/cWsMHkvEqys?autoplay=1&loop=1&playlist=cWsMHkvEqys" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
+  <!-- Floating hearts script -->
+  <script>
+    const numHearts = 30;
+    for (let i = 0; i < numHearts; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+      heart.style.animationDelay = Math.random() * 5 + 's';
+      document.body.appendChild(heart);
+    }
+  </script>
+
+</body>
+</html>
